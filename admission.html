@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Поступление - Академия Будущего</title>
+    <link rel="stylesheet" href="style/common.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div id="logo">
+                <h1>Академия Будущего</h1>
+                <p>Частная школа</p>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Главная</a></li>
+                    <li><a href="about.html">О школе</a></li>
+                    <li><a href="programs.html">Программы</a></li>
+                    <li><a href="admission.html" class="active">Поступление</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="page-header">
+        <div class="container">
+            <h1>Подача заявки на поступление</h1>
+        </div>
+    </section>
+
+    <section class="content-section">
+        <div class="container">
+            <div class="admission-process">
+                <h2>Процесс поступления</h2>
+                <ol>
+                    <li>Подача заявки через форму на сайте</li>
+                    <li>Собеседование с администрацией школы</li>
+                    <li>Диагностическое тестирование по основным предметам</li>
+                    <li>Встреча с психологом</li>
+                    <li>Заключение договора и зачисление</li>
+                </ol>
+            </div>
+
+            <div class="form-section">
+                <h2>Форма заявки</h2>
+                <form id="admission-form">
+                    <div class="form-group">
+                        <label for="child-name">ФИО ребенка *</label>
+                        <input type="text" id="child-name" name="child-name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="birth-date">Дата рождения *</label>
+                        <input type="date" id="birth-date" name="birth-date" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="grade">Класс поступления *</label>
+                        <select id="grade" name="grade" required>
+                            <option value="">Выберите класс</option>
+                            <option value="1">1 класс</option>
+                            <option value="2">2 класс</option>
+                            <option value="3">3 класс</option>
+                            <option value="4">4 класс</option>
+                            <option value="5">5 класс</option>
+                            <option value="6">6 класс</option>
+                            <option value="7">7 класс</option>
+                            <option value="8">8 класс</option>
+                            <option value="9">9 класс</option>
+                            <option value="10">10 класс</option>
+                            <option value="11">11 класс</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="parent-name">ФИО родителя/опекуна *</label>
+                        <input type="text" id="parent-name" name="parent-name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="phone">Контактный телефон *</label>
+                        <input type="tel" id="phone" name="phone" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Электронная почта *</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="message">Дополнительная информация</label>
+                        <textarea id="message" name="message" rows="4"></textarea>
+                    </div>
+                    
+                    <div class="form-group checkbox-group">
+                        <input type="checkbox" id="agreement" name="agreement" required>
+                        <label for="agreement">Я согласен на обработку персональных данных *</label>
+                    </div>
+                    
+                    <button type="submit" class="btn">Отправить заявку</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <section class="contacts-section">
+        <div class="container">
+            <h2>Контакты приемной комиссии</h2>
+            <div class="contacts-grid">
+                <div class="contact-item">
+                    <h3>Адрес</h3>
+                    <p>г. Белгород, ул. Пушкина, 15</p>
+                </div>
+                <div class="contact-item">
+                    <h3>Телефон</h3>
+                    <p>+7 (495) 123-45-67</p>
+                </div>
+                <div class="contact-item">
+                    <h3>Электронная почта</h3>
+                    <p>admission@academy-future.ru</p>
+                </div>
+                <div class="contact-item">
+                    <h3>Часы работы</h3>
+                    <p>Пн-Пт: 9:00-18:00</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Частная школа "Академия Будущего". Выполнен в рамках лабораторной работы.</p>
+            <p>г. Белгород, ул. Пушкина, 15 | Телефон: +7 (495) 123-45-67</p>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('admission-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Спасибо! Ваша заявка отправлена. Мы свяжемся с вами в ближайшее время.');
+            this.reset();
+        });
+    </script>
+</body>
+</html>
