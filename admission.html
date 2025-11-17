@@ -46,6 +46,8 @@
             <div class="form-section">
                 <h2>Форма заявки</h2>
                 <form id="admission-form">
+                    <h3>Основная информация о ребенке</h3>
+                    
                     <div class="form-group">
                         <label for="child-name">ФИО ребенка *</label>
                         <input type="text" id="child-name" name="child-name" required>
@@ -73,9 +75,56 @@
                             <option value="11">11 класс</option>
                         </select>
                     </div>
+
+                    <div class="form-group">
+                        <label>Тип поступления</label>
+                        <div id="application-type-display" class="application-type-display">
+                            Выберите класс для определения типа поступления
+                        </div>
+                        <input type="hidden" id="application-type" name="application-type">
+                    </div>
+
+                    <!-- Поля, которые показываются только при переводе из другой школы -->
+                    <div id="transfer-fields" style="display: none;">
+                        <h3>Информация о предыдущем месте обучения</h3>
+                        
+                        <div class="form-group">
+                            <label for="previous-school">Предыдущее учебное заведение *</label>
+                            <input type="text" id="previous-school" name="previous-school" placeholder="Название и адрес школы">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="academic-performance">Средний балл успеваемости *</label>
+                            <input type="number" id="academic-performance" name="academic-performance" 
+                                   min="3.0" max="5.0" step="0.1" placeholder="3.0 - 5.0">
+                            <small>Введите значение от 3.0 до 5.0</small>
+                        </div>
+
+                        <h3>Прикрепление документов</h3>
+
+                        <div class="form-group">
+                            <label for="personal-file">Личное дело ребенка (PDF, JPG, PNG) *</label>
+                            <input type="file" id="personal-file" name="personal-file" accept=".pdf,.jpg,.jpeg,.png">
+                            <small>Максимальный размер: 5MB</small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="grades-document">Табель успеваемости (PDF, JPG, PNG) *</label>
+                            <input type="file" id="grades-document" name="grades-document" accept=".pdf,.jpg,.jpeg,.png">
+                            <small>Максимальный размер: 5MB</small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="other-documents">Другие документы (при необходимости)</label>
+                            <input type="file" id="other-documents" name="other-documents" accept=".pdf,.jpg,.jpeg,.png" multiple>
+                            <small>Можно выбрать несколько файлов. Максимальный размер каждого: 5MB</small>
+                        </div>
+                    </div>
+
+                    <h3>Контактная информация</h3>
                     
                     <div class="form-group">
-                        <label for="parent-name">ФИО родителя/опекуна *</label>
+                        <label for="parent-name">ФИО родителя/законного представителя *</label>
                         <input type="text" id="parent-name" name="parent-name" required>
                     </div>
                     
@@ -88,15 +137,100 @@
                         <label for="email">Электронная почта *</label>
                         <input type="email" id="email" name="email" required>
                     </div>
-                    
+
                     <div class="form-group">
-                        <label for="message">Дополнительная информация</label>
-                        <textarea id="message" name="message" rows="4"></textarea>
+                        <label for="second-parent">ФИО второго родителя/представителя (при необходимости)</label>
+                        <input type="text" id="second-parent" name="second-parent">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="second-phone">Дополнительный контактный телефон</label>
+                        <input type="tel" id="second-phone" name="second-phone">
+                    </div>
+
+                    <h3>Учебные предпочтения и достижения</h3>
+
+                    <div class="form-group">
+                        <label>Интересы и склонности ребенка</label>
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="math" name="interests" value="math">
+                            <label for="math">Математика и логика</label>
+                            
+                            <input type="checkbox" id="russian" name="interests" value="russian">
+                            <label for="russian">Языки и литература</label>
+                            
+                            <input type="checkbox" id="science" name="interests" value="science">
+                            <label for="science">Естественные науки</label>
+                            
+                            <input type="checkbox" id="foreign-language" name="interests" value="foreign-language">
+                            <label for="foreign-language">Иностранные языки</label>
+                            
+                            <input type="checkbox" id="history" name="interests" value="history">
+                            <label for="history">История и общество</label>
+                            
+                            <input type="checkbox" id="art" name="interests" value="art">
+                            <label for="art">Творчество и искусство</label>
+                            
+                            <input type="checkbox" id="sports" name="interests" value="sports">
+                            <label for="sports">Спорт и активность</label>
+                            
+                            <input type="checkbox" id="tech" name="interests" value="tech">
+                            <label for="tech">Технологии и программирование</label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="achievements">Достижения (олимпиады, конкурсы, соревнования)</label>
+                        <textarea id="achievements" name="achievements" rows="3" placeholder="Укажите достижения ребенка, если имеются"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="hobbies">Внеучебные увлечения и занятия</label>
+                        <textarea id="hobbies" name="hobbies" rows="2" placeholder="Кружки, секции, хобби"></textarea>
+                    </div>
+
+                    <h3>Особые условия и пожелания</h3>
+
+                    <div class="form-group">
+                        <label for="special-conditions">Особые образовательные потребности</label>
+                        <select id="special-conditions" name="special-conditions">
+                            <option value="">Выберите при необходимости</option>
+                            <option value="none">Не требуются особые условия</option>
+                            <option value="psychological">Психолого-педагогическое сопровождение</option>
+                            <option value="speech-therapy">Логопедическая поддержка</option>
+                            <option value="adapted-program">Адаптированная образовательная программа</option>
+                            <option value="other">Другое (уточнить в комментариях)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="health-notes">Медицинские рекомендации (при необходимости)</label>
+                        <textarea id="health-notes" name="health-notes" rows="2" placeholder="Информация, важная для обеспечения комфортного пребывания ребенка в школе"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="reason">Мотивация выбора нашей школы</label>
+                        <textarea id="reason" name="reason" rows="2" placeholder="Что привлекло вас в нашей образовательной программе?"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="visit-date">Предпочтительная дата посещения школы</label>
+                        <input type="date" id="visit-date" name="visit-date">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message">Дополнительные комментарии</label>
+                        <textarea id="message" name="message" rows="4" placeholder="Любая дополнительная информация, которую считаете важной"></textarea>
                     </div>
                     
                     <div class="form-group checkbox-group">
                         <input type="checkbox" id="agreement" name="agreement" required>
                         <label for="agreement">Я согласен на обработку персональных данных *</label>
+                    </div>
+
+                    <div class="form-group checkbox-group">
+                        <input type="checkbox" id="newsletter" name="newsletter">
+                        <label for="newsletter">Я хочу получать информационную рассылку от школы</label>
                     </div>
                     
                     <button type="submit" class="btn">Отправить заявку</button>
@@ -136,12 +270,124 @@
         </div>
     </footer>
 
-    <script>
+   <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const gradeSelect = document.getElementById('grade');
+        const applicationTypeDisplay = document.getElementById('application-type-display');
+        const applicationTypeHidden = document.getElementById('application-type');
+        const transferFields = document.getElementById('transfer-fields');
+        
+        // Обработчик изменения класса
+        gradeSelect.addEventListener('change', function() {
+            const selectedGrade = parseInt(this.value); // Преобразуем строку в число
+            
+            if (selectedGrade === 1) {
+                applicationTypeDisplay.textContent = 'Первое поступление в школу';
+                applicationTypeDisplay.className = 'application-type-display first-grade';
+                applicationTypeHidden.value = 'first-grade';
+                transferFields.style.display = 'none';
+            } else if (selectedGrade >= 2 && selectedGrade <= 11) {
+                applicationTypeDisplay.textContent = 'Перевод из другой школы';
+                applicationTypeDisplay.className = 'application-type-display transfer';
+                applicationTypeHidden.value = 'transfer';
+                transferFields.style.display = 'block';
+            } else {
+                applicationTypeDisplay.textContent = 'Выберите класс для определения типа поступления';
+                applicationTypeDisplay.className = 'application-type-display';
+                applicationTypeHidden.value = '';
+                transferFields.style.display = 'none';
+            }
+        });
+
+        // Обработчик отправки формы
         document.getElementById('admission-form').addEventListener('submit', function(e) {
             e.preventDefault();
+            
+            // Получаем текущее значение типа поступления
+            const applicationType = applicationTypeHidden.value;
+            
+            // Проверка среднего балла для перевода
+            if (applicationType === 'transfer') {
+                const academicPerformance = parseFloat(document.getElementById('academic-performance').value);
+                const previousSchool = document.getElementById('previous-school').value;
+                const personalFile = document.getElementById('personal-file').value;
+                const gradesDocument = document.getElementById('grades-document').value;
+                
+                if (!previousSchool) {
+                    alert('Пожалуйста, укажите предыдущее учебное заведение');
+                    return;
+                }
+                
+                if (!academicPerformance) {
+                    alert('Пожалуйста, укажите средний балл успеваемости');
+                    return;
+                }
+                
+                if (academicPerformance < 3.0 || academicPerformance > 5.0) {
+                    alert('Пожалуйста, введите средний балл от 3.0 до 5.0');
+                    return;
+                }
+                
+                if (!personalFile) {
+                    alert('Пожалуйста, прикрепите личное дело ребенка');
+                    return;
+                }
+                
+                if (!gradesDocument) {
+                    alert('Пожалуйста, прикрепите табель успеваемости');
+                    return;
+                }
+            }
+            
             alert('Спасибо! Ваша заявка отправлена. Мы свяжемся с вами в ближайшее время.');
             this.reset();
+            applicationTypeDisplay.textContent = 'Выберите класс для определения типа поступления';
+            applicationTypeDisplay.className = 'application-type-display';
+            applicationTypeHidden.value = '';
+            transferFields.style.display = 'none';
         });
-    </script>
+
+        // Ограничение размера загружаемых файлов
+        document.querySelectorAll('input[type="file"]').forEach(input => {
+            input.addEventListener('change', function() {
+                const files = this.files;
+                const maxSize = 5 * 1024 * 1024; // 5MB в байтах
+                
+                for (let i = 0; i < files.length; i++) {
+                    if (files[i].size > maxSize) {
+                        alert('Файл "' + files[i].name + '" слишком большой. Максимальный размер: 5MB.');
+                        this.value = ''; // Очищаем поле
+                        break;
+                    }
+                }
+            });
+        });
+    });
+</script>
+
+    <style>
+        .application-type-display {
+            padding: 0.8rem;
+            background-color: #f5f7fa;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-weight: 500;
+            min-height: 42px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .application-type-display.first-grade {
+            background-color: #e8f5e9;
+            border-color: #4caf50;
+            color: #2e7d32;
+        }
+        
+        .application-type-display.transfer {
+            background-color: #e3f2fd;
+            border-color: #2196f3;
+            color: #1565c0;
+        }
+    </style>
 </body>
 </html>
